@@ -25,7 +25,6 @@ video_game_sales = [
     [20, 'Pokemon Diamond/Pearl', 'DS', 2006, 'Role-Playing', 'Nintendo', 6.42, 4.52, 6.04, 18.36],
 ]
 
-# Column index reference (use these throughout the project)
 RANK = 0
 NAME = 1
 PLATFORM = 2
@@ -37,20 +36,21 @@ EU_SALES = 7
 JP_SALES = 8
 GLOBAL_SALES = 9
 
+messy_names = ['  Wii Sports  ', 'TETRIS', '  mario kart WII']
+
 # write your code here
 # 2. a) Extract the name of the 5th game (index 4) and get the word "Pokemon"
 game_name = video_game_sales[4][NAME]
-
 print (game_name[:7])
 
 # 2. b) Remove extra whitespace and convert to lowercase
 for name in messy_names:
     clean_name = name.strip().lower()
-    print (clean_name)
+    print(clean_name)
 
 # 2. c) Print formatted summary of the #1 game using on f-string
 best_game = video_game_sales [0]
 print (
-    f"#{best_game[RANK]} Best Seller: {best_game[NAME]} ({best_game[YEAR]}) - "
+    f"#{best_game[RANK]} Best Seller: {best_game[NAME]} ({int(best_game[YEAR])}) - "
     f"${best_game[GLOBAL_SALES]}M global sales"
 )
